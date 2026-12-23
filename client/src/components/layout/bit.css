@@ -1,0 +1,31 @@
+.bit { position: fixed; right: 20px; bottom: 18px; z-index: 35; display: flex; align-items: flex-end; gap: 10px; pointer-events: none; }
+.bit-bot { pointer-events: auto; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 6px; animation: bit-hop 3.2s infinite; }
+.bit-bot svg { width: 100%; overflow: visible; fill: none; stroke: rgb(var(--fg)); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.bit-case { fill: rgb(var(--accent)); }
+.bit-glass { fill: rgb(var(--canvas)); }
+.bit-eyes { fill: rgb(var(--accent-text)); stroke: none; transform-origin: 50px 48px; animation: bit-blink 4s infinite; }
+.bit-mouth { stroke: rgb(var(--accent-text)); stroke-width: 3; }
+.bit-led { fill: #7ee0a1; stroke: none; }
+.bit-antenna circle { fill: #f2b76b; stroke: none; animation: bit-pulse 1.4s infinite; }
+.bit-arm { transform-origin: 14px 58px; animation: bit-wave 3.2s infinite; }
+.bit-bot:hover { animation: bit-wiggle 0.5s infinite; }
+.bit-tag { font: 600 11px/1.6 ui-monospace, Consolas, monospace; background: rgb(var(--fg)); color: rgb(var(--canvas)); padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+.bit-say { font: 13px/1.45 ui-monospace, Consolas, monospace; background: rgb(var(--fg)); color: rgb(var(--canvas)); padding: 10px 14px; border-radius: 14px 14px 2px 14px; max-width: 230px; margin-bottom: 76px; transform-origin: bottom right; transition: transform 0.35s cubic-bezier(0.2, 2, 0.4, 1), opacity 0.2s; }
+.bit-off { opacity: 0; transform: scale(0.4); }
+.bit-inside { bottom: auto; top: 44px; right: max(16px, calc(50vw - 586px)); align-items: flex-start; }
+.bit-inside .bit-bot { width: 66px; }
+.bit-inside .bit-say { margin: 34px 0 0; border-radius: 14px 2px 14px 14px; transform-origin: top right; }
+@media (max-width: 640px) {
+  .bit-bot { width: 74px; }
+  .bit-say { max-width: 170px; font-size: 12px; }
+  .bit-inside .bit-say { display: none; }
+}
+@keyframes bit-hop { 0%, 70%, 82%, 100% { transform: none; } 76% { transform: translateY(-16px) rotate(-6deg); } 88% { transform: translateY(-8px) rotate(5deg); } }
+@keyframes bit-wiggle { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes bit-wave { 0%, 60%, 100% { transform: none; } 68%, 84% { transform: rotate(35deg); } 76% { transform: rotate(-5deg); } }
+@keyframes bit-pulse { 50% { opacity: 0.25; } }
+@keyframes bit-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@media (prefers-reduced-motion: reduce) {
+  .bit * { animation: none !important; transition: none !important; }
+  .bit-bot { animation: none !important; }
+}

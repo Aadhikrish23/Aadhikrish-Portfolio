@@ -2,12 +2,14 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import WordReveal from "../common/WordReveal";
 import { useSiteSettings } from "../../context/siteSettings.context";
+import { useModeSwitch } from "../../context/modeSwitch.context";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export default function HeroSection() {
   const reduce = useReducedMotion();
   const { hero } = useSiteSettings();
+  const enterTerminal = useModeSwitch();
 
   const rise = (delay: number) =>
     reduce
@@ -66,6 +68,13 @@ export default function HeroSection() {
           >
             Contact Me
           </Link>
+          <button
+            type="button"
+            onClick={enterTerminal}
+            className="border border-dashed border-accent-text px-7 py-3.5 font-mono text-sm text-accent-text transition-colors hover:bg-accent-text hover:text-canvas active:translate-y-px"
+          >
+            &gt;_ enter the terminal
+          </button>
         </motion.div>
       </div>
 

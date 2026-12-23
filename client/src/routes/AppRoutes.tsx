@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import MainLayout from "../components/layout/MainLayout";
 import AdminLayout from "../components/layout/AdminLayout";
@@ -18,6 +19,9 @@ import ProjectsAdmin from "../pages/admin/ProjectsAdmin";
 import SkillsAdmin from "../pages/admin/SkillsAdmin";
 import SiteSettingsAdmin from "../pages/admin/SiteSettingsAdmin";
 
+// Loaded only when someone switches modes, so the formal site stays light
+const TerminalPage = lazy(() => import("../terminal/TerminalPage"));
+
 const AppRoutes = () => {
   return (
     <Routes>
@@ -28,6 +32,14 @@ const AppRoutes = () => {
         <Route path="/projects/:slug" element={<ProjectDetail />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogDetail />} />
+        <Route
+          path="/terminal"
+          element={
+            <Suspense fallback={<div className="min-h-[100dvh]" />}>
+              <TerminalPage />
+            </Suspense>
+          }
+        />
       </Route>
 
       {/* ADMIN LOGIN */}

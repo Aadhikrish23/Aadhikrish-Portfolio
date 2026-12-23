@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./Navbar";
+import Bit from "./Bit";
+import ModeSwitchProvider from "./ModeSwitchProvider";
 import ServerStatusPill from "./ServerStatusPill";
 import SiteSettingsProvider from "../../context/SiteSettingsProvider";
 
@@ -20,16 +22,19 @@ export default function MainLayout() {
   return (
     <SiteSettingsProvider>
       <div className="site min-h-[100dvh] overflow-x-clip bg-canvas font-sans text-fg antialiased">
-        <Navbar />
+        <ModeSwitchProvider>
+          <Navbar />
 
-        <main className="mx-auto max-w-6xl px-5 pt-16 md:px-10">
-          <Outlet />
-        </main>
+          <main className="mx-auto max-w-6xl px-5 pt-16 md:px-10">
+            <Outlet />
+          </main>
 
-        <ServerStatusPill />
+          <Bit />
+          <ServerStatusPill />
 
-        {/* Public pages only: the admin panel uses its own layout, so it is never counted */}
-        <Analytics />
+          {/* Public pages only: the admin panel uses its own layout, so it is never counted */}
+          <Analytics />
+        </ModeSwitchProvider>
       </div>
     </SiteSettingsProvider>
   );
