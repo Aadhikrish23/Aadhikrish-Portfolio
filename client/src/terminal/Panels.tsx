@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import type { Blog } from "../types/blog.types";
 import type { Project } from "../types/project.types";
 import type { SiteSettings } from "../types/settings.types";
@@ -131,29 +132,77 @@ export function GitLog({ settings, run }: { settings: SiteSettings; run: (line: 
 }
 
 /* ---------- blog: posts as floppy disks ---------- */
-export function Floppies({ blogs }: { blogs: Blog[] }) {
+const postDate = (b: Blog) =>
+  new Date(b.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const readMinutes = (b: Blog) => Math.max(1, Math.ceil(b.content.split(/\s+/).length / 200));
+const postTags = (b: Blog) => b.tags.flatMap((t) => t.split(",")).map((t) => t.trim()).filter(Boolean);
+
+export function Floppies({ blogs, run }: { blogs: Blog[]; run: (line: string) => void }) {
   return (
     <div className="tm-disks">
       {blogs.map((b, i) => {
-        const tags = b.tags.flatMap((t) => t.split(",")).map((t) => t.trim()).filter(Boolean);
-        const minutes = Math.max(1, Math.round(b.content.split(/\s+/).length / 200));
+        const tags = postTags(b);
         return (
-          <Link key={b._id} to={`/blog/${b.slug}`} className="tm-disk" style={{ animationDelay: `${i * 130}ms` }}>
+          <button
+            key={b._id}
+            type="button"
+            className="tm-disk"
+            style={{ animationDelay: `${i * 130}ms` }}
+            onClick={() => run(`read ${i + 1}`)}
+          >
             <span className="tm-shutter" aria-hidden="true" />
             <span className="tm-label">
               {b.coverImage && <img src={b.coverImage} alt="" />}
               <strong>{b.title}</strong>
               <small>
-                {new Date(b.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} ·{" "}
-                {minutes} min read
+                {postDate(b)} · {readMinutes(b)} min read
               </small>
               {tags.length > 0 && <small>{tags.slice(0, 3).join(" / ")}</small>}
             </span>
             <span className="tm-insert">insert disk to read</span>
-          </Link>
+          </button>
         );
       })}
     </div>
+  );
+}
+
+/* ---------- read: a whole post, without leaving the machine ---------- */
+export function Reader({ blog, run }: { blog: Blog; run: (line: string) => void }) {
+  return (
+    <article className="tm-block tm-radio tm-reader">
+      <div className="tm-panel-head">
+        <span>disk loaded</span>
+        <span>
+          {postDate(blog)} · {readMinutes(blog)} min
+        </span>
+      </div>
+      <div className="tm-reader-body">
+        <h3>{blog.title}</h3>
+        {blog.coverImage && <img src={blog.coverImage} alt="" />}
+        <div className="prose prose-sm prose-theme max-w-none">
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{
+              a: ({ href, children }) => (
+                <a href={href} target="_blank" rel="noreferrer">
+                  {children}
+                </a>
+              ),
+            }}
+          >
+            {blog.content}
+          </ReactMarkdown>
+        </div>
+        {postTags(blog).length > 0 && <p className="tm-d">{postTags(blog).join(" / ")}</p>}
+        <p>
+          <span className="tm-d">end of disk. </span>
+          <Run cmd="blog" run={run}>
+            back to the shelf
+          </Run>
+        </p>
+      </div>
+    </article>
   );
 }
 

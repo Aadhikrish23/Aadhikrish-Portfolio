@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import type { Blog } from "../types/blog.types";
 import type { Project } from "../types/project.types";
 import type { SiteSettings } from "../types/settings.types";
@@ -7,7 +6,7 @@ import { THEMES, confetti, projectKey } from "./effects";
 import { Banner, Ext, FakeDelete, Field, Loader, Run, Scramble } from "./parts";
 import Worm from "./Worm";
 import IdCard from "./IdCard";
-import { Floppies, GitLog, SkillsPanel, Transmitter } from "./Panels";
+import { Floppies, GitLog, Reader, SkillsPanel, Transmitter } from "./Panels";
 
 export interface TerminalContext {
   settings: SiteSettings;
@@ -166,11 +165,6 @@ export const commands: Record<string, Command> = {
               <Ext href={p.liveUrl} />
             </Field>
           )}
-          <Field label="page">
-            <Link className="tm-link" to={`/projects/${p.slug}`}>
-              full write-up
-            </Link>
-          </Field>
         </Loader>,
       );
     },
@@ -181,7 +175,23 @@ export const commands: Record<string, Command> = {
     run: (_, t) => {
       if (!t.blogs) return waiting(t);
       if (!t.blogs.length) return t.print(<span className="tm-d">no posts yet.</span>);
-      t.print(<Floppies blogs={t.blogs} />);
+      t.print(<Floppies blogs={t.blogs} run={t.run} />);
+    },
+  },
+  read: {
+    desc: "read <post number>",
+    quip: "shh. reading.",
+    run: (arg, t) => {
+      if (!t.blogs) return waiting(t);
+      const post = t.blogs[Number(arg) - 1] ?? t.blogs.find((b) => b.slug === arg);
+      if (!post)
+        return t.print(
+          <>
+            <span className="tm-e">{arg ? `no such post: ${arg}` : "usage: read <number>"}</span> (try{" "}
+            <Run cmd="blog" run={t.run} />)
+          </>,
+        );
+      t.print(<Reader blog={post} run={t.run} />);
     },
   },
   contact: {
