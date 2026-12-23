@@ -18,6 +18,8 @@ export const createProject = async (
       // ✅ convert string → boolean
       featured: req.body.featured === "true",
 
+      status: req.body.status || undefined,
+
       // ✅ handle empty URL
       githubUrl: req.body.githubUrl || undefined,
       liveUrl: req.body.liveUrl || undefined,
@@ -91,6 +93,8 @@ export const updateProject = async (
         req.body.featured !== undefined
           ? req.body.featured === "true"
           : undefined,
+
+      status: req.body.status === undefined ? undefined : req.body.status || null,
 
       // "" means the owner cleared the field: null removes the stored link
       githubUrl: req.body.githubUrl === undefined ? undefined : req.body.githubUrl || null,

@@ -1,6 +1,10 @@
 import mongoose, { Document } from "mongoose";
 
+export const PROJECT_STATUSES = ["planned", "in-progress", "completed", "live"] as const;
+export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
+
 export interface IProject extends Document {
+  status?: ProjectStatus;
   title: string;
   slug: string;
   description: string;
@@ -31,6 +35,7 @@ const projectSchema = new mongoose.Schema<IProject>(
       type: [String],
       required: true,
     },
+    status: { type: String, enum: PROJECT_STATUSES },
     githubUrl: String,
     liveUrl: String,
     image: String,

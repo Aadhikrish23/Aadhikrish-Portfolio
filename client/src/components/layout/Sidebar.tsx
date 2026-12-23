@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { PiArticle, PiGauge, PiSlidersHorizontal, PiSquaresFour, PiWrench, PiX } from "react-icons/pi";
+import { PiArticle, PiGauge, PiKey, PiSlidersHorizontal, PiSquaresFour, PiWrench, PiX } from "react-icons/pi";
 
 const navItems = [
   { name: "Dashboard", path: "/admin", icon: PiGauge },
@@ -7,6 +7,7 @@ const navItems = [
   { name: "Blogs", path: "/admin/blogs", icon: PiArticle },
   { name: "Skills", path: "/admin/skills", icon: PiWrench },
   { name: "Site content", path: "/admin/content", icon: PiSlidersHorizontal },
+  { name: "AI access", path: "/admin/access", icon: PiKey },
 ];
 
 interface Props {

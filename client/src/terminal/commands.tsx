@@ -2,6 +2,7 @@ import type { Blog } from "../types/blog.types";
 import type { Project } from "../types/project.types";
 import type { SiteSettings } from "../types/settings.types";
 import type { Skill } from "../types/skills.types";
+import { STATUS_LABELS } from "../utils/project";
 import { THEMES, confetti, projectKey } from "./effects";
 import { Banner, Ext, FakeDelete, Field, Loader, Run, Scramble } from "./parts";
 import Worm from "./Worm";
@@ -126,7 +127,10 @@ export const commands: Record<string, Command> = {
               style={{ animationDelay: `${i * 110}ms` }}
               onClick={() => t.run(`open ${projectKey(p)}`)}
             >
-              <small>CART {String(i + 1).padStart(2, "0")}</small>
+              <small>
+                CART {String(i + 1).padStart(2, "0")}
+                {p.status && ` · ${STATUS_LABELS[p.status]}`}
+              </small>
               {p.image && <img src={p.image} alt="" />}
               <b>{p.title}</b>
               <span className="tm-pins" />
@@ -154,6 +158,7 @@ export const commands: Record<string, Command> = {
           <Scramble text={p.title} />
           {p.image && <img className="tm-shot" src={p.image} alt={p.title} />}
           <div>{p.description.replace(/\r/g, "")}</div>
+          {p.status && <Field label="status">{STATUS_LABELS[p.status]}</Field>}
           <Field label="stack">{p.techStack.join(", ")}</Field>
           {p.githubUrl && (
             <Field label="code">

@@ -15,3 +15,10 @@ export const truncateWords = (text: string, max = 170) => {
   if (text.length <= max) return text;
   return `${text.slice(0, max).replace(/\s+\S*$/, "")}\u2026`;
 };
+
+export const STATUS_LABELS: Record<string, string> = {
+  planned: "Planned",
+  "in-progress": "In progress",
+  completed: "Completed",
+  live: "Live",
+};

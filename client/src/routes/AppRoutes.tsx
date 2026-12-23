@@ -18,6 +18,7 @@ import BlogAdmin from "../pages/admin/BlogAdmin";
 import ProjectsAdmin from "../pages/admin/ProjectsAdmin";
 import SkillsAdmin from "../pages/admin/SkillsAdmin";
 import SiteSettingsAdmin from "../pages/admin/SiteSettingsAdmin";
+import AccessAdmin from "../pages/admin/AccessAdmin";
 
 // Loaded only when someone switches modes, so the formal site stays light
 const TerminalPage = lazy(() => import("../terminal/TerminalPage"));
@@ -59,6 +60,7 @@ const AppRoutes = () => {
         <Route path="blogs" element={<BlogAdmin />} />
         <Route path="skills" element={<SkillsAdmin />} />
         <Route path="content" element={<SiteSettingsAdmin />} />
+        <Route path="access" element={<AccessAdmin />} />
       </Route>
     </Routes>
   );

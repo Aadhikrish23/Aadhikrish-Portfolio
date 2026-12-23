@@ -8,6 +8,8 @@ import projectRoutes from "./routes/project.routes";
 import blogRoutes from "./routes/blog.routes";
 import skillsRoutes from "./routes/skills.routes"
 import settingsRoutes from "./routes/settings.routes";
+import accessRoutes from "./routes/access.routes";
+import mcpRoutes from "./mcp/mcp.routes";
 dotenv.config()
 
 const app = express()
@@ -38,6 +40,8 @@ app.use("/api/projects", projectRoutes);
 app.use("/api/blogs", blogRoutes);
 app.use("/api/skills", skillsRoutes);
 app.use("/api/settings", settingsRoutes);
+app.use("/api/access", accessRoutes);
+app.use("/mcp", mcpRoutes);
 app.use(errorHandler);
 
 

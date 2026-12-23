@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { PiArrowUpRight } from "react-icons/pi";
 import type { Project } from "../../types/project.types";
-import { getProjectSummary, truncateWords } from "../../utils/project";
+import { STATUS_LABELS, getProjectSummary, truncateWords } from "../../utils/project";
 import Kerned from "./Kerned";
 
 interface Props {
@@ -53,6 +53,9 @@ const ProjectCard = ({ project, aspect = "aspect-[16/10]" }: Props) => {
       <ProjectImage project={project} aspect={aspect} />
 
       <div className="mt-6">
+        {project.status && (
+          <p className="mb-2 text-xs uppercase tracking-widest text-accent-text">{STATUS_LABELS[project.status]}</p>
+        )}
         <div className="flex items-start justify-between gap-4">
           <h3 className="font-display text-3xl font-medium leading-tight text-fg md:text-4xl">
             <Kerned text={project.title} />

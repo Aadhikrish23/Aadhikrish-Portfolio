@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { STATUS_LABELS } from "../../utils/project";
 import { PiArrowLeft, PiArrowUpRight, PiGithubLogo } from "react-icons/pi";
 import projectApi from "../../APIServices/project.api";
 import type { Project } from "../../types/project.types";
@@ -74,6 +75,9 @@ const ProjectDetail = () => {
       <h1 className="mt-8 max-w-4xl font-display text-5xl font-medium leading-[1.02] tracking-tight md:text-[5.5rem]">
         <Kerned text={project.title} />
       </h1>
+      {project.status && (
+        <p className="mt-4 text-sm uppercase tracking-widest text-accent-text">{STATUS_LABELS[project.status]}</p>
+      )}
 
       <div className="mt-8 flex flex-wrap gap-4">
         {project.liveUrl && (

@@ -60,10 +60,10 @@ async function getProjectById(slug: string) {
 
 async function updateProject(id: string, data: any) {
   // A null link means "remove it"; everything else is a plain field update
-  const { githubUrl, liveUrl, ...rest } = data;
+  const { githubUrl, liveUrl, status, ...rest } = data;
   const $set: Record<string, unknown> = { ...rest };
   const $unset: Record<string, ""> = {};
-  for (const [key, value] of Object.entries({ githubUrl, liveUrl })) {
+  for (const [key, value] of Object.entries({ githubUrl, liveUrl, status })) {
     if (value === null) $unset[key] = "";
     else if (value !== undefined) $set[key] = value;
   }

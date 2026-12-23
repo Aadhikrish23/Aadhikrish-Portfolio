@@ -4,6 +4,7 @@ import skillsApi from "../../APIServices/skills.api";
 import TintedIcon from "../common/TintedIcon";
 import { Button, Field, Toggle, fieldClass } from "./ui";
 import type { Project } from "../../types/project.types";
+import { STATUS_LABELS } from "../../utils/project";
 import type { Skill } from "../../types/skills.types";
 
 interface Props {
@@ -53,6 +54,7 @@ const initialForm = (data?: Partial<Project>) => {
     githubUrl: data?.githubUrl ?? "",
     liveUrl: data?.liveUrl ?? "",
     featured: data?.featured ?? false,
+    status: (data?.status ?? "") as string,
     ...parsed,
   };
 };
@@ -109,6 +111,7 @@ const ProjectForm = ({ initialData, onSubmit, loading }: Props) => {
     fd.append("githubUrl", form.githubUrl.trim());
     fd.append("liveUrl", form.liveUrl.trim());
     fd.append("featured", String(form.featured));
+    fd.append("status", form.status);
     if (image) fd.append("image", image);
     await onSubmit(fd);
   };
@@ -238,6 +241,17 @@ const ProjectForm = ({ initialData, onSubmit, loading }: Props) => {
           </div>
         </Field>
       </div>
+
+      <Field label="Status" htmlFor="p-status" hint="Optional">
+        <select id="p-status" value={form.status} onChange={(e) => set("status", e.target.value)} className={fieldClass}>
+          <option value="">Not shown</option>
+          {Object.entries(STATUS_LABELS).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </Field>
 
       <div className="space-y-1.5">
         <p className="text-sm font-medium text-fg">

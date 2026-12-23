@@ -1,3 +1,5 @@
+export type ProjectStatus = "planned" | "in-progress" | "completed" | "live";
+
 export interface Project {
   _id: string;
   title: string;
@@ -8,6 +10,7 @@ export interface Project {
   liveUrl?: string;
   image?: string;
   featured: boolean;
+  status?: ProjectStatus | "";
   order?: number;
 }
 export interface ParsedDescription  {
